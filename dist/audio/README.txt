@@ -1,0 +1,6 @@
+Put the narrator recording here as narration.mp3 (10 seconds, starting with the intro).
+
+0.2s  Beyond everything you know...
+2.1s  ...lies a universe of infinite possibilities.
+4.2s  Where imagination becomes reality...
+6.2s  Welcome to INSPIRIA 6.0.

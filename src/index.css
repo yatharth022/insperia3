@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --obsidian: #050707;
+    --emerald-deep: #063D32;
+    --emerald-dark: #02251F;
+    --antique-gold: #C5A45A;
+    --metallic-silver: #AEB7B5;
+    --emerald-glow: #00B894;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: rgba(197, 164, 90, 0.16);
+  }
+
+  html {
+    background-color: #050707;
+    color: #AEB7B5;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #050707;
+    color: #AEB7B5;
+    font-family: "Inter", system-ui, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+
+  /* Royal obsidian-emerald architectural surface */
+  .royal-surface {
+    background: linear-gradient(
+      145deg,
+      rgba(6, 61, 50, 0.24) 0%,
+      rgba(2, 37, 31, 0.42) 45%,
+      rgba(5, 7, 7, 0.92) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(197, 164, 90, 0.22);
+    box-shadow:
+      0 24px 70px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 rgba(197, 164, 90, 0.14),
+      inset 0 0 40px rgba(0, 184, 148, 0.05);
+  }
+
+  .royal-surface-subtle {
+    background: linear-gradient(
+      165deg,
+      rgba(2, 37, 31, 0.35) 0%,
+      rgba(5, 7, 7, 0.88) 100%
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(174, 183, 181, 0.14);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(
+      135deg,
+      #8d733b 0%,
+      #c5a45a 28%,
+      #f2e2b6 50%,
+      #c5a45a 72%,
+      #8d733b 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-silver-gradient {
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #d6dedc 45%,
+      #8f9b98 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-emerald-gradient {
+    background: linear-gradient(
+      135deg,
+      #00b894 0%,
+      #7ef0d4 45%,
+      #00b894 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .energy-hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(6, 61, 50, 0.6) 15%,
+      rgba(0, 184, 148, 0.75) 50%,
+      rgba(197, 164, 90, 0.75) 65%,
+      rgba(6, 61, 50, 0.6) 85%,
+      transparent 100%
+    );
+  }
+
+  /* Subtle cinematic grain texture */
+  .cinematic-grain {
+    background-image: radial-gradient(rgba(174, 183, 181, 0.08) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  /* Sovereign Doom-citadel armored surface */
+  .doom-citadel-card {
+    background: linear-gradient(
+      155deg,
+      rgba(16, 28, 25, 0.92) 0%,
+      rgba(2, 37, 31, 0.56) 44%,
+      rgba(5, 7, 7, 0.96) 100%
+    );
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(197, 164, 90, 0.28);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.78),
+      inset 0 1px 0 rgba(174, 183, 181, 0.16),
+      inset 0 0 36px rgba(0, 184, 148, 0.08);
+  }
+
+  .doom-chamfer {
+    clip-path: polygon(
+      14px 0,
+      calc(100% - 14px) 0,
+      100% 14px,
+      100% calc(100% - 14px),
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0 calc(100% - 14px),
+      0 14px
+    );
+  }
+}
+
+@keyframes rune-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(0, 184, 148, 0.45), 0 0 0 2px rgba(197, 164, 90, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(0, 184, 148, 0.85), 0 0 0 4px rgba(197, 164, 90, 0.45);
+  }
+}
+
+.rune-node-glow {
+  animation: rune-pulse 3s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050707;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #063d32, #c5a45a);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00b894, #dfC27d);
+}
+
+/* Page background (used in AmbientBackdrop). Only transform and opacity move, so phones stay smooth. */
+.multiverse-glow {
+  background:
+    radial-gradient(60% 35% at 100% 30%, rgba(124, 58, 237, 0.16), transparent 70%),
+    radial-gradient(70% 40% at 0% 70%, rgba(0, 184, 148, 0.14), transparent 70%),
+    radial-gradient(50% 25% at 70% 100%, rgba(197, 164, 90, 0.1), transparent 70%);
+  animation: glow-breathe 9s ease-in-out infinite alternate;
+}
+.multiverse-cracks { fill: none; stroke-width: 0.8; opacity: 0.22; }
+.multiverse-embers {
+  background-image:
+    radial-gradient(circle, rgba(0, 184, 148, 0.7) 1px, transparent 2px),
+    radial-gradient(circle, rgba(197, 164, 90, 0.5) 1px, transparent 2px);
+  background-size: 140px 220px, 190px 300px;
+  background-position: 20px 40px, 110px 160px;
+  animation: embers-rise 24s linear infinite;
+  bottom: -660px; /* extra height so the loop has no gap */
+}
+@keyframes glow-breathe { from { opacity: 0.6; } to { opacity: 1; } }
+@keyframes embers-rise { to { transform: translateY(-660px); } }
+@media (prefers-reduced-motion: reduce) {
+  .multiverse-glow, .multiverse-embers { animation: none; }
+}
